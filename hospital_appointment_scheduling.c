@@ -28,10 +28,14 @@ int completed = 0;
 
 Patient *findPatient(int id) {
     Patient *temp = patients;
+
     while (temp) {
-        if (temp->id == id) return temp;
+        if (temp->id == id)
+            return temp;
+
         temp = temp->next;
     }
+
     return NULL;
 }
 
@@ -40,18 +44,25 @@ int hasAppointment(int id) {
     Emergency *e = priorityFront;
 
     while (a) {
-        if (a->patientID == id) return 1;
+        if (a->patientID == id)
+            return 1;
+
         a = a->next;
     }
+
     while (e) {
-        if (e->patientID == id) return 1;
+        if (e->patientID == id)
+            return 1;
+
         e = e->next;
     }
+
     return 0;
 }
 
 void registerPatient() {
     Patient *p = malloc(sizeof(Patient));
+
     if (!p) {
         printf("Memory allocation failed!\n");
         return;
@@ -68,22 +79,28 @@ void registerPatient() {
 
     printf("Enter name: ");
     scanf(" %49[^\n]", p->name);
+
     printf("Enter age: ");
     scanf("%d", &p->age);
+
     printf("Enter gender: ");
     scanf(" %14s", p->gender);
+
     printf("Enter disease: ");
     scanf(" %49[^\n]", p->disease);
+
     printf("Enter contact: ");
     scanf(" %14s", p->contact);
 
     p->next = patients;
     patients = p;
+
     printf("Patient registered successfully!\n");
 }
 
 void displayPatients() {
     Patient *p = patients;
+
     if (!p) {
         printf("No patients registered.\n");
         return;
@@ -92,16 +109,19 @@ void displayPatients() {
     while (p) {
         printf("\nID: %d | Name: %s | Age: %d | Gender: %s | Disease: %s | Contact: %s\n",
                p->id, p->name, p->age, p->gender, p->disease, p->contact);
+
         p = p->next;
     }
 }
 
 void searchPatient() {
     int id;
+
     printf("Enter patient ID: ");
     scanf("%d", &id);
 
     Patient *p = findPatient(id);
+
     if (p)
         printf("Name: %s | Disease: %s | Age: %d\n",
                p->name, p->disease, p->age);
@@ -111,10 +131,12 @@ void searchPatient() {
 
 void deletePatient() {
     int id;
+
     printf("Enter patient ID to delete: ");
     scanf("%d", &id);
 
-    Patient *temp = patients, *prev = NULL;
+    Patient *temp = patients;
+    Patient *prev = NULL;
 
     while (temp && temp->id != id) {
         prev = temp;
@@ -131,15 +153,19 @@ void deletePatient() {
         return;
     }
 
-    if (prev) prev->next = temp->next;
-    else patients = temp->next;
+    if (prev)
+        prev->next = temp->next;
+    else
+        patients = temp->next;
 
     free(temp);
+
     printf("Patient deleted successfully!\n");
 }
 
 void bookAppointment() {
     int id;
+
     printf("Enter patient ID: ");
     scanf("%d", &id);
 
@@ -147,12 +173,14 @@ void bookAppointment() {
         printf("Register patient first!\n");
         return;
     }
+
     if (hasAppointment(id)) {
         printf("Patient already has an active appointment!\n");
         return;
     }
 
     Appointment *a = malloc(sizeof(Appointment));
+
     if (!a) {
         printf("Memory allocation failed!\n");
         return;
@@ -163,9 +191,11 @@ void bookAppointment() {
 
     printf("Enter doctor name: ");
     scanf(" %49[^\n]", a->doctor);
+
     a->next = NULL;
 
-    if (!rear) front = rear = a;
+    if (!rear)
+        front = rear = a;
     else {
         rear->next = a;
         rear = a;
@@ -176,6 +206,7 @@ void bookAppointment() {
 
 void displayAppointments() {
     Appointment *a = front;
+
     if (!a) {
         printf("No normal appointments.\n");
         return;
@@ -183,8 +214,10 @@ void displayAppointments() {
 
     while (a) {
         Patient *p = findPatient(a->patientID);
+
         printf("Appointment: %d | Patient: %s | Doctor: %s\n",
                a->id, p->name, a->doctor);
+
         a = a->next;
     }
 }
@@ -198,10 +231,13 @@ void callNextPatient() {
     Appointment *temp = front;
     Patient *p = findPatient(temp->patientID);
 
-    printf("Now treating: %s | Doctor: %s\n", p->name, temp->doctor);
+    printf("Now treating: %s | Doctor: %s\n",
+           p->name, temp->doctor);
 
     front = front->next;
-    if (!front) rear = NULL;
+
+    if (!front)
+        rear = NULL;
 
     free(temp);
     completed++;
@@ -209,10 +245,12 @@ void callNextPatient() {
 
 void cancelAppointment() {
     int id;
+
     printf("Enter appointment ID: ");
     scanf("%d", &id);
 
-    Appointment *temp = front, *prev = NULL;
+    Appointment *temp = front;
+    Appointment *prev = NULL;
 
     while (temp && temp->id != id) {
         prev = temp;
@@ -224,12 +262,16 @@ void cancelAppointment() {
         return;
     }
 
-    if (prev) prev->next = temp->next;
-    else front = temp->next;
+    if (prev)
+        prev->next = temp->next;
+    else
+        front = temp->next;
 
-    if (rear == temp) rear = prev;
+    if (rear == temp)
+        rear = prev;
 
     free(temp);
+
     printf("Appointment cancelled!\n");
 }
 
@@ -243,6 +285,7 @@ void registerEmergency() {
         printf("Register patient first!\n");
         return;
     }
+
     if (hasAppointment(id)) {
         printf("Patient already has an active appointment!\n");
         return;
@@ -257,6 +300,7 @@ void registerEmergency() {
     }
 
     Emergency *e = malloc(sizeof(Emergency));
+
     if (!e) {
         printf("Memory allocation failed!\n");
         return;
@@ -266,6 +310,7 @@ void registerEmergency() {
     e->priority = priority;
 
     Emergency **ptr = &priorityFront;
+
     while (*ptr && (*ptr)->priority <= priority)
         ptr = &(*ptr)->next;
 
@@ -277,6 +322,7 @@ void registerEmergency() {
 
 void displayEmergency() {
     Emergency *e = priorityFront;
+
     if (!e) {
         printf("No emergency patients!\n");
         return;
@@ -284,8 +330,10 @@ void displayEmergency() {
 
     while (e) {
         Patient *p = findPatient(e->patientID);
+
         printf("Patient: %s | Disease: %s | Priority: %d\n",
                p->name, p->disease, e->priority);
+
         e = e->next;
     }
 }
@@ -303,19 +351,32 @@ void treatEmergency() {
            p->name, p->disease);
 
     priorityFront = priorityFront->next;
+
     free(temp);
     completed++;
 }
 
 void hospitalStatistics() {
     int total = 0, normal = 0, emergency = 0;
+
     Patient *p = patients;
     Appointment *a = front;
     Emergency *e = priorityFront;
 
-    while (p) { total++; p = p->next; }
-    while (a) { normal++; a = a->next; }
-    while (e) { emergency++; e = e->next; }
+    while (p) {
+        total++;
+        p = p->next;
+    }
+
+    while (a) {
+        normal++;
+        a = a->next;
+    }
+
+    while (e) {
+        emergency++;
+        e = e->next;
+    }
 
     printf("\n----- HOSPITAL STATISTICS -----\n");
     printf("Registered Patients: %d\n", total);
@@ -387,8 +448,10 @@ int main() {
             case 13: printf("Thank you for using the system!\n"); break;
             default: printf("Invalid choice!\n");
         }
+
     } while (choice != 13);
 
     freeAllMemory();
+
     return 0;
 }
