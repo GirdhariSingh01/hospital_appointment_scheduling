@@ -128,3 +128,8 @@ Used to manage emergency patients according to their priority levels.
 ## Limitations
 
 Data may not persist after program termination if file handling is not implemented.
+
+
+## Conclusion
+
+This project demonstrates the practical implementation of Data Structures and C programming concepts to manage patient records, appointments, and emergency cases efficiently.
