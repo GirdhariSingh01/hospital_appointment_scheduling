@@ -87,3 +87,7 @@ Displays:
 3. Patient Search
 4. Patient Record Deletion
 5. Normal Appointment
+
+## Limitations
+
+Data may not persist after program termination if file handling is not implemented.
