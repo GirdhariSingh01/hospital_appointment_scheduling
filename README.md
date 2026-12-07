@@ -129,6 +129,13 @@ Used to manage emergency patients according to their priority levels.
 
 Data may not persist after program termination if file handling is not implemented.
 
+## Future Improvements
+
+- Add doctor registration and management.
+- Implement date and time-based appointment booking.
+- Store patient records permanently using file handling.
+- Add a login system for better security.
+- Develop a simple graphical user interface.
 
 ## Conclusion
 
