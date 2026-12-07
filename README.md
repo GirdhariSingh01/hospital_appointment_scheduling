@@ -80,13 +80,69 @@ Displays:
 - Emergency Patients Waiting
 - Completed Treatments
 
-##  Project Features
+##  Features
 
 1. Patient Registration
-2. Patient Record Display
-3. Patient Search
-4. Patient Record Deletion
-5. Normal Appointment
+   
+   - Register new patients with unique patient IDs.
+   - Store name, age, gender, disease, and contact details.
+   - Prevent duplicate patient IDs.
+
+2. Display Patients
+   
+   - View all registered patient records.
+
+3. Search Patient
+   
+   - Search patient records using patient ID.
+
+4. Delete Patient
+   
+   - Delete patient records.
+   - Prevent deletion if an active appointment exists.
+
+5. Book Appointment
+   
+   - Book appointments for registered patients.
+   - Automatically generate unique appointment IDs.
+   - Prevent multiple active appointments for the same patient.
+
+6. Display Appointments
+   
+   - View all pending normal appointments.
+   - Display appointment ID, patient name, and doctor name.
+
+7. Call Next Patient
+   
+   - Process normal appointments using FIFO (First In, First Out).
+   - Automatically update completed treatment count.
+
+8. Cancel Appointment
+   
+   - Cancel appointments using appointment ID.
+   - Maintain queue links after cancellation.
+
+9. Emergency Patient Registration
+   
+   - Register emergency patients.
+   - Assign priority levels (High, Medium, Low).
+   - Automatically arrange patients according to priority.
+
+10. Display Emergency Queue
+    
+    - View emergency patients with disease and priority details.
+
+11. Treat Emergency Patient
+    
+    - Treat the highest-priority emergency patient first.
+    - Remove the treated patient from the emergency queue.
+
+12. Hospital Statistics
+    
+    - Display total registered patients.
+    - Show normal appointments waiting.
+    - Show emergency patients waiting.
+    - Display completed treatments.
 
 ## Limitations
 
