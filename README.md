@@ -11,9 +11,7 @@ This project demonstrates the practical implementation of:
 - Singly Linked List
 - Queue (FIFO)
 - Priority Queue
-- Dynamic Memory Allocation
-- Structures and Pointers
-- Functions in C
+
 
 ##  Project Objectives
 
@@ -23,15 +21,6 @@ This project demonstrates the practical implementation of:
 - Search and delete patient records.
 - Track hospital activities and statistics.
 - Understand practical applications of data structures.
-
-## Technologies Used
-
-| Technology | Description |
-|---|---|
-| Programming Language | C |
-| Compiler | GCC |
-| IDE | Visual Studio Code |
-| Concepts | Data Structures and Algorithms |
 
 ##  Data Structures Implemented
 
@@ -71,14 +60,6 @@ Used to manage emergency patients according to their priority levels.
 - Register Emergency Patient
 - Display Emergency Queue
 - Treat Emergency Patient
-
-### 4. Hospital Statistics
-
-Displays:
-- Total Registered Patients
-- Normal Appointments Waiting
-- Emergency Patients Waiting
-- Completed Treatments
 
 ##  Features
 
